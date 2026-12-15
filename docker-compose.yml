@@ -1,0 +1,20 @@
+services:
+  centaccess-webpage:
+    image: centaccess-webpage
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: centaccess-webpage
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      PORT: 8080
+      DB_PATH: /data/centaccess.db
+    ports:
+      - "${PORT:-8080}:8080"
+    volumes:
+      - centaccess_webpage_data:/data
+
+volumes:
+  centaccess_webpage_data:

@@ -1,0 +1,10 @@
+frontend/node_modules
+frontend/dist
+frontend/tsconfig.tsbuildinfo
+cent-web
+*.db
+*.db-wal
+*.db-shm
+.env
+.git
+cent_access_smart_environment_platform (3).html
