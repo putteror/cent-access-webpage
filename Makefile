@@ -1,4 +1,4 @@
-.PHONY: build run dev-frontend dev-backend dev-docker test clean
+.PHONY: build run dev-frontend dev-backend dev-docker test clean release
 
 build:
 	cd frontend && npm run build
@@ -22,3 +22,6 @@ dev-docker:
 clean:
 	rm -f cent-web centaccess.db centaccess.db-wal centaccess.db-shm
 	rm -rf frontend/dist
+
+release:
+	bash deploy/release.sh

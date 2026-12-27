@@ -206,8 +206,6 @@ export function App() {
 
       const a = document.createElement('a');
       a.href = r2Url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
       a.download = filename;
       document.body.appendChild(a);
       a.click();

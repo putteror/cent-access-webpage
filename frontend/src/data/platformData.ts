@@ -34,9 +34,9 @@ export const VIEW_META: Record<ViewName, { title: string; description: string }>
       'ทำความรู้จักโครงสร้าง CENT ACCESS ตั้งแต่ Edge Hardware, CENT Edge Gateway (Offline-First), โครงสร้างสิทธิ์ 5 ระดับ จนถึงการติดตั้ง On-Premise และ Cloud',
   },
   gateway: {
-    title: 'ดาวน์โหลด CENT Edge Gateway — Windows, Linux, macOS | CENT ACCESS',
+    title: 'ดาวน์โหลด CENT Edge Gateway — Windows & Linux | CENT ACCESS',
     description:
-      'ดาวน์โหลด CENT Edge MQTT Gateway แยกตามระบบปฏิบัติการ (Windows, Linux, macOS) และเวอร์ชัน (Latest v2.4.2, v2.0, v1.0) ผ่าน Cloudflare R2',
+      'ดาวน์โหลด CENT Edge Gateway แยกตามระบบปฏิบัติการ (Windows amd64, Linux amd64, Linux arm64) และเวอร์ชัน (Latest v2.0, v1.0) ผ่าน Cloudflare R2',
   },
   appliance: {
     title: 'CENT ACCESS Appliance (Coming Soon) — On-Premise Server | CENT ACCESS',
@@ -84,8 +84,8 @@ export function viewFromPath(pathname: string): ViewName {
 export type Lang = 'th' | 'en';
 export type ScenarioKey = 'office' | 'building' | 'factory';
 export type DtLayerKey = 'overview' | 'access' | 'cctv' | 'iot';
-export type InstallTabKey = 'windows' | 'linux' | 'macos';
-export type GatewayVersionKey = 'latest' | '2.0' | '1.0';
+export type InstallTabKey = 'windows' | 'linux' | 'linux-arm64';
+export type GatewayVersionKey = 'latest' | '1.0';
 export type ResourceCategory = 'all' | 'api' | 'manual' | 'tools';
 
 export interface ScenarioData {
@@ -319,7 +319,7 @@ export const tiers: TierData[] = [
 
 // Base URL ของ Cloudflare R2 Bucket (ปรับค่าได้ผ่าน VITE_R2_BASE_URL ใน .env)
 export const R2_BASE_URL =
-  import.meta.env.VITE_R2_BASE_URL || 'https://r2.centaccess.com/releases';
+  import.meta.env.VITE_R2_BASE_URL || 'https://storage.centaccess.com/releases';
 
 export interface GatewayVersionRelease {
   key: GatewayVersionKey;
@@ -345,123 +345,82 @@ export interface GatewayVersionRelease {
 export const gatewayReleases: Record<GatewayVersionKey, GatewayVersionRelease> = {
   latest: {
     key: 'latest',
-    label: 'Latest (v2.4.2)',
+    label: 'Latest (v2.0)',
     tag: 'LATEST',
-    version: 'v2.4.2',
-    date: '2026-12-10',
+    version: 'v2.0',
+    date: '2026-12-13',
     notes: [
-      'รองรับ Windows Server 2025 Standard และ Apple Silicon (arm64) อย่างเป็นทางการ',
-      'รองรับ TLS 1.3 Mutual Auth และ Offline Event Buffer สูงสุด 50,000 รายการ',
-      'ปรับปรุง LPR / Face Terminal Auto-Reconnect ให้เร็วขึ้น 40%',
-    ],
-    packages: {
-      windows: {
-        filename: 'cent-gateway-v2.4.2-win-amd64.zip',
-        size: '38.4 MB',
-        format: 'ZIP / EXE Service',
-        arch: 'x64 (amd64)',
-        sha256: '3c9b71e40a52d8f614e2c9a0b7d3e5f81a4c6b92d0e7f3a5b8c1d4e6f9a2b3c4',
-        r2Url: `${R2_BASE_URL}/gateway/v2.4.2/cent-gateway-v2.4.2-win-amd64.zip`,
-        command: `Invoke-WebRequest -Uri "${R2_BASE_URL}/gateway/v2.4.2/cent-gateway-v2.4.2-win-amd64.zip" -OutFile "cent-gateway.zip"\nExpand-Archive .\\cent-gateway.zip -DestinationPath C:\\CentAccess\\Gateway\nC:\\CentAccess\\Gateway\\cent-gateway.exe service install --config .\\config.yaml\nStart-Service CentAccessGateway`,
-      },
-      linux: {
-        filename: 'cent-gateway-v2.4.2-linux-amd64.tar.gz',
-        size: '29.8 MB',
-        format: 'TAR.GZ (systemd)',
-        arch: 'amd64 / arm64',
-        sha256: '8f4e2a91c0b74d3e51a6f8209c3d4b1e7a29f0c812d4b5a6e91c0f38a7b2d41e',
-        r2Url: `${R2_BASE_URL}/gateway/v2.4.2/cent-gateway-v2.4.2-linux-amd64.tar.gz`,
-        command: `curl -fLO "${R2_BASE_URL}/gateway/v2.4.2/cent-gateway-v2.4.2-linux-amd64.tar.gz"\nsudo tar -xzf cent-gateway-v2.4.2-linux-amd64.tar.gz -C /usr/local/bin\nsudo systemctl enable --now cent-gateway`,
-      },
-      macos: {
-        filename: 'cent-gateway-v2.4.2-macos-universal.pkg',
-        size: '31.2 MB',
-        format: 'PKG (Universal)',
-        arch: 'arm64 / x86_64',
-        sha256: '6d2f9a1c4e8b7035a2d1f4c9e8b3a6d5f2c0e7a9b4d1f8c3a6e5b2d9f0c1a4e7',
-        r2Url: `${R2_BASE_URL}/gateway/v2.4.2/cent-gateway-v2.4.2-macos-universal.pkg`,
-        command: `curl -fLO "${R2_BASE_URL}/gateway/v2.4.2/cent-gateway-v2.4.2-macos-universal.pkg"\nsudo installer -pkg cent-gateway-v2.4.2-macos-universal.pkg -target /\ncent-gateway --config ~/cent-gateway/config.yaml`,
-      },
-    },
-  },
-  '2.0': {
-    key: '2.0',
-    label: 'v2.0.0',
-    tag: 'STABLE',
-    version: 'v2.0.0',
-    date: '2026-06-15',
-    notes: [
-      'สถาปัตยกรรม Multi-Tenant MQTT Gateway v2 เต็มรูปแบบ',
+      'เวอร์ชันล่าสุด (v2.0) — สถาปัตยกรรม Multi-Tenant MQTT Gateway v2 เต็มรูปแบบ',
       'รองรับกล้อง LPR และเครื่องสแกนใบหน้าผ่าน ONVIF / TCP Driver',
-      'เพิ่มระบบ Auto-Backup ไฟล์ config.yaml ในเครื่องไซต์งาน',
+      'รองรับ TLS 1.3 และ Offline Event Buffer เมื่อเครือข่ายขัดข้อง',
     ],
     packages: {
       windows: {
-        filename: 'cent-gateway-v2.0.0-win-amd64.zip',
-        size: '35.1 MB',
-        format: 'ZIP / EXE Service',
-        arch: 'x64 (amd64)',
-        sha256: 'a2b4c6d8e0f123456789abcdef0123456789abcdef0123456789abcdef012345',
-        r2Url: `${R2_BASE_URL}/gateway/v2.0.0/cent-gateway-v2.0.0-win-amd64.zip`,
-        command: `Invoke-WebRequest -Uri "${R2_BASE_URL}/gateway/v2.0.0/cent-gateway-v2.0.0-win-amd64.zip" -OutFile "cent-gateway.zip"\nExpand-Archive .\\cent-gateway.zip -DestinationPath C:\\CentAccess\\Gateway\nC:\\CentAccess\\Gateway\\cent-gateway.exe service install`,
+        filename: 'centaccess-gateway-windows-amd64.exe',
+        size: '34.3 MB',
+        format: 'EXE Binary',
+        arch: 'amd64 (x64)',
+        sha256: '',
+        r2Url: `${R2_BASE_URL}/gateway/latest/centaccess-gateway-windows-amd64.exe`,
+        command: `Invoke-WebRequest -Uri "${R2_BASE_URL}/gateway/latest/centaccess-gateway-windows-amd64.exe" -OutFile "centaccess-gateway.exe"\n.\\centaccess-gateway.exe`,
       },
       linux: {
-        filename: 'cent-gateway-v2.0.0-linux-amd64.tar.gz',
-        size: '27.4 MB',
-        format: 'TAR.GZ (systemd)',
-        arch: 'amd64 / arm64',
-        sha256: 'b3c5d7e9f1a234567890bcdef1234567890abcdef1234567890abcdef123456',
-        r2Url: `${R2_BASE_URL}/gateway/v2.0.0/cent-gateway-v2.0.0-linux-amd64.tar.gz`,
-        command: `curl -fLO "${R2_BASE_URL}/gateway/v2.0.0/cent-gateway-v2.0.0-linux-amd64.tar.gz"\nsudo tar -xzf cent-gateway-v2.0.0-linux-amd64.tar.gz -C /usr/local/bin`,
+        filename: 'centaccess-gateway-linux-amd64',
+        size: '33.6 MB',
+        format: 'Linux Binary',
+        arch: 'amd64 (x86_64)',
+        sha256: '',
+        r2Url: `${R2_BASE_URL}/gateway/latest/centaccess-gateway-linux-amd64`,
+        command: `curl -fLO "${R2_BASE_URL}/gateway/latest/centaccess-gateway-linux-amd64"\nchmod +x centaccess-gateway-linux-amd64\nsudo mv centaccess-gateway-linux-amd64 /usr/local/bin/centaccess-gateway`,
       },
-      macos: {
-        filename: 'cent-gateway-v2.0.0-macos-universal.pkg',
-        size: '28.9 MB',
-        format: 'PKG (Universal)',
-        arch: 'arm64 / x86_64',
-        sha256: 'c4d6e8f0a1b234567890cdef1234567890abcdef1234567890abcdef1234567',
-        r2Url: `${R2_BASE_URL}/gateway/v2.0.0/cent-gateway-v2.0.0-macos-universal.pkg`,
-        command: `curl -fLO "${R2_BASE_URL}/gateway/v2.0.0/cent-gateway-v2.0.0-macos-universal.pkg"\nsudo installer -pkg cent-gateway-v2.0.0-macos-universal.pkg -target /`,
+      'linux-arm64': {
+        filename: 'centaccess-gateway-linux-arm64',
+        size: '31.4 MB',
+        format: 'Linux Binary',
+        arch: 'arm64 (aarch64)',
+        sha256: '',
+        r2Url: `${R2_BASE_URL}/gateway/latest/centaccess-gateway-linux-arm64`,
+        command: `curl -fLO "${R2_BASE_URL}/gateway/latest/centaccess-gateway-linux-arm64"\nchmod +x centaccess-gateway-linux-arm64\nsudo mv centaccess-gateway-linux-arm64 /usr/local/bin/centaccess-gateway`,
       },
     },
   },
   '1.0': {
     key: '1.0',
-    label: 'v1.0.0',
+    label: 'v1.0',
     tag: 'LEGACY',
-    version: 'v1.0.0',
-    date: '2025-11-20',
+    version: 'v1.0',
+    date: '2026-12-26',
     notes: [
       'เวอร์ชันเริ่มต้นสำหรับไซต์งานที่ใช้ Protocol รุ่นเก่า (Legacy Access Control)',
       'รองรับการซิงก์ Event พื้นฐานและ Local SQLite Buffer',
     ],
     packages: {
       windows: {
-        filename: 'cent-gateway-v1.0.0-win-amd64.zip',
-        size: '24.6 MB',
-        format: 'ZIP / EXE',
-        arch: 'x64 (amd64)',
-        sha256: 'd5e7f9a1b2c345678901def1234567890abcdef1234567890abcdef12345678',
-        r2Url: `${R2_BASE_URL}/gateway/v1.0.0/cent-gateway-v1.0.0-win-amd64.zip`,
-        command: `Invoke-WebRequest -Uri "${R2_BASE_URL}/gateway/v1.0.0/cent-gateway-v1.0.0-win-amd64.zip" -OutFile "cent-gateway-v1.zip"\nExpand-Archive .\\cent-gateway-v1.zip -DestinationPath C:\\CentAccess\\Gateway`,
+        filename: 'centaccess-gateway-windows-amd64.exe',
+        size: '29.2 MB',
+        format: 'EXE Binary',
+        arch: 'amd64 (x64)',
+        sha256: '',
+        r2Url: `${R2_BASE_URL}/gateway/1.0/centaccess-gateway-windows-amd64.exe`,
+        command: `Invoke-WebRequest -Uri "${R2_BASE_URL}/gateway/1.0/centaccess-gateway-windows-amd64.exe" -OutFile "centaccess-gateway.exe"\n.\\centaccess-gateway.exe`,
       },
       linux: {
-        filename: 'cent-gateway-v1.0.0-linux-amd64.tar.gz',
-        size: '19.2 MB',
-        format: 'TAR.GZ',
-        arch: 'amd64',
-        sha256: 'e6f8a0b2c3d456789012ef1234567890abcdef1234567890abcdef123456789',
-        r2Url: `${R2_BASE_URL}/gateway/v1.0.0/cent-gateway-v1.0.0-linux-amd64.tar.gz`,
-        command: `curl -fLO "${R2_BASE_URL}/gateway/v1.0.0/cent-gateway-v1.0.0-linux-amd64.tar.gz"\ntar -xzf cent-gateway-v1.0.0-linux-amd64.tar.gz`,
+        filename: 'centaccess-gateway-linux-amd64',
+        size: '28.7 MB',
+        format: 'Linux Binary',
+        arch: 'amd64 (x86_64)',
+        sha256: '',
+        r2Url: `${R2_BASE_URL}/gateway/1.0/centaccess-gateway-linux-amd64`,
+        command: `curl -fLO "${R2_BASE_URL}/gateway/1.0/centaccess-gateway-linux-amd64"\nchmod +x centaccess-gateway-linux-amd64\nsudo mv centaccess-gateway-linux-amd64 /usr/local/bin/centaccess-gateway`,
       },
-      macos: {
-        filename: 'cent-gateway-v1.0.0-macos-arm64.pkg',
-        size: '20.5 MB',
-        format: 'PKG',
-        arch: 'arm64',
-        sha256: 'f7a9b1c3d4e567890123f1234567890abcdef1234567890abcdef1234567890',
-        r2Url: `${R2_BASE_URL}/gateway/v1.0.0/cent-gateway-v1.0.0-macos-arm64.pkg`,
-        command: `curl -fLO "${R2_BASE_URL}/gateway/v1.0.0/cent-gateway-v1.0.0-macos-arm64.pkg"`,
+      'linux-arm64': {
+        filename: 'centaccess-gateway-linux-arm64',
+        size: '26.8 MB',
+        format: 'Linux Binary',
+        arch: 'arm64 (aarch64)',
+        sha256: '',
+        r2Url: `${R2_BASE_URL}/gateway/1.0/centaccess-gateway-linux-arm64`,
+        command: `curl -fLO "${R2_BASE_URL}/gateway/1.0/centaccess-gateway-linux-arm64"\nchmod +x centaccess-gateway-linux-arm64\nsudo mv centaccess-gateway-linux-arm64 /usr/local/bin/centaccess-gateway`,
       },
     },
   },

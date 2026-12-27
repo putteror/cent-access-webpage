@@ -1,9 +1,6 @@
 services:
   centaccess-webpage:
-    image: centaccess-webpage
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ${DOCKERHUB_USER:-putteror}/centaccess-webpage:${IMAGE_TAG:-latest}
     container_name: centaccess-webpage
     restart: unless-stopped
     env_file:

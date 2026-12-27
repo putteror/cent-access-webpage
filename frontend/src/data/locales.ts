@@ -242,14 +242,9 @@ export const localizedDtLayers: Record<
 export const localizedGatewayNotes: Record<Lang, Record<GatewayVersionKey, string[]>> = {
   th: {
     latest: [
-      'รองรับ Windows Server 2025 Standard และ Apple Silicon (arm64) อย่างเป็นทางการ',
-      'รองรับ TLS 1.3 Mutual Auth และ Offline Event Buffer สูงสุด 50,000 รายการ',
-      'ปรับปรุง LPR / Face Terminal Auto-Reconnect ให้เร็วขึ้น 40%',
-    ],
-    '2.0': [
-      'สถาปัตยกรรม Multi-Tenant MQTT Gateway v2 เต็มรูปแบบ',
+      'เวอร์ชันล่าสุด (v2.0) — สถาปัตยกรรม Multi-Tenant MQTT Gateway v2 เต็มรูปแบบ',
       'รองรับกล้อง LPR และเครื่องสแกนใบหน้าผ่าน ONVIF / TCP Driver',
-      'เพิ่มระบบ Auto-Backup ไฟล์ config.yaml ในเครื่องไซต์งาน',
+      'รองรับ TLS 1.3 และ Offline Event Buffer เมื่อเครือข่ายขัดข้อง',
     ],
     '1.0': [
       'เวอร์ชันเริ่มต้นสำหรับไซต์งานที่ใช้ Protocol รุ่นเก่า (Legacy Access Control)',
@@ -258,14 +253,9 @@ export const localizedGatewayNotes: Record<Lang, Record<GatewayVersionKey, strin
   },
   en: {
     latest: [
-      'Official support for Windows Server 2025 Standard & Apple Silicon (arm64)',
-      'TLS 1.3 Mutual Auth with 50,000-event offline buffer',
-      '40% faster LPR & Face Terminal auto-reconnect on LAN',
-    ],
-    '2.0': [
-      'Full Multi-Tenant MQTT Gateway v2 architecture',
+      'Latest release (v2.0) — Full Multi-Tenant MQTT Gateway v2 architecture',
       'Supports LPR cameras and facial terminals via ONVIF / TCP drivers',
-      'Added automatic local backup for config.yaml',
+      'TLS 1.3 and offline event buffer during network outages',
     ],
     '1.0': [
       'Initial release for sites running legacy access control protocols',

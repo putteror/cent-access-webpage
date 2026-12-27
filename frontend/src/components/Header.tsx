@@ -194,7 +194,7 @@ export const Header: React.FC<HeaderProps> = ({
                             CENT Edge Gateway
                           </div>
                           <div className="text-[10px] text-[var(--text-subtle)]">
-                            Windows, Linux, macOS &bull; v1.0, v2.0, Latest
+                            Windows, Linux (x64 / ARM64) &bull; v1.0, Latest (v2.0)
                           </div>
                         </div>
                       </a>
