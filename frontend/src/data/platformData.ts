@@ -1,4 +1,4 @@
-export type ViewName = 'overview' | 'about' | 'gateway' | 'appliance' | 'docs' | 'support' | 'login' | 'register' | 'admin';
+export type ViewName = 'overview' | 'about' | 'gateway' | 'centssh' | 'appliance' | 'docs' | 'support' | 'login' | 'register' | 'admin';
 
 export interface AuthUser {
   id: number;
@@ -14,6 +14,7 @@ export const VIEW_PATHS: Record<ViewName, string> = {
   overview: '/',
   about: '/about',
   gateway: '/gateway',
+  centssh: '/centssh',
   appliance: '/appliance',
   docs: '/docs',
   support: '/support',
@@ -37,6 +38,11 @@ export const VIEW_META: Record<ViewName, { title: string; description: string }>
     title: 'ดาวน์โหลด CENT Edge Gateway — Windows & Linux | CENT ACCESS',
     description:
       'ดาวน์โหลด CENT Edge Gateway แยกตามระบบปฏิบัติการ (Windows amd64, Linux amd64, Linux arm64) และเวอร์ชัน (Latest v2.0, v1.0) ผ่าน Cloudflare R2',
+  },
+  centssh: {
+    title: 'ดาวน์โหลด CentSSH — Modern SSH Client | CENT ACCESS',
+    description:
+      'ดาวน์โหลด CentSSH โปรแกรม SSH Client สมัยใหม่สำหรับจัดการเซิร์ฟเวอร์และอุปกรณ์เครือข่าย รองรับ Windows, Linux และ macOS',
   },
   appliance: {
     title: 'CENT ACCESS Appliance (Coming Soon) — On-Premise Server | CENT ACCESS',
@@ -73,6 +79,7 @@ export function viewFromPath(pathname: string): ViewName {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean === '/about') return 'about';
   if (clean === '/gateway' || clean === '/downloads') return 'gateway';
+  if (clean === '/centssh') return 'centssh';
   if (clean === '/appliance') return 'appliance';
   if (clean === '/docs') return 'docs';
   if (clean === '/support') return 'support';
@@ -85,6 +92,7 @@ export type Lang = 'th' | 'en';
 export type ScenarioKey = 'office' | 'building' | 'factory';
 export type DtLayerKey = 'overview' | 'access' | 'cctv' | 'iot';
 export type InstallTabKey = 'windows' | 'linux' | 'linux-arm64';
+export type CentSshOsKey = 'windows' | 'linux' | 'macos';
 export type GatewayVersionKey = 'latest' | '1.0';
 export type ResourceCategory = 'all' | 'api' | 'manual' | 'tools';
 
@@ -425,6 +433,72 @@ export const gatewayReleases: Record<GatewayVersionKey, GatewayVersionRelease> =
     },
   },
 };
+
+export interface CentSshRelease {
+  label: string;
+  tag: string;
+  version: string;
+  date: string;
+  notesTh: string[];
+  notesEn: string[];
+  packages: Record<
+    CentSshOsKey,
+    {
+      filename: string;
+      size: string;
+      format: string;
+      arch: string;
+      sha256: string;
+      r2Url: string;
+    }
+  >;
+}
+
+// ใส่ลิงก์ R2 จริงเมื่ออัปโหลดไฟล์ CentSSH ขึ้น storage.centaccess.com แล้ว
+export const centSshReleases: CentSshRelease[] = [
+  {
+    label: 'Latest (v1.0.3)',
+    tag: 'LATEST',
+    version: 'v1.0.3',
+    date: '2026-12-27',
+    notesTh: [
+      'จัดการ Saved Hosts, Groups และเชื่อมต่อหลายแท็บได้พร้อมกัน',
+      'รองรับการล็อกอินด้วย SSH Key (Ed25519 / RSA) และ Password',
+      'มี SFTP Browser ในตัวสำหรับรับ-ส่งไฟล์กับเซิร์ฟเวอร์',
+    ],
+    notesEn: [
+      'Saved hosts, groups, and multi-tab terminal workspaces',
+      'Supports SSH key (Ed25519 / RSA) and password authentication',
+      'Built-in SFTP browser for quick remote file transfers',
+    ],
+    packages: {
+      windows: {
+        filename: 'CentSSH_1.0.3_x64-setup.exe',
+        size: '',
+        format: 'EXE Installer',
+        arch: 'amd64 (x64)',
+        sha256: '',
+        r2Url: '',
+      },
+      linux: {
+        filename: 'CentSSH_1.0.3_amd64.AppImage',
+        size: '',
+        format: 'AppImage / DEB',
+        arch: 'amd64 (x86_64)',
+        sha256: '',
+        r2Url: '',
+      },
+      macos: {
+        filename: 'CentSSH_1.0.3_arm64.dmg',
+        size: '6.3 MB',
+        format: 'DMG (Apple Silicon)',
+        arch: 'arm64',
+        sha256: '',
+        r2Url: `${R2_BASE_URL}/tools/centssh/CentSSH_1.0.3_arm64.dmg`,
+      },
+    },
+  },
+];
 
 export const resources: ResourceItem[] = [
   {

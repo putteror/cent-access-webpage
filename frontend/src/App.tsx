@@ -9,6 +9,7 @@ import { AboutView } from './views/AboutView';
 import { AdminView } from './views/AdminView';
 import { ApplianceView } from './views/ApplianceView';
 import { AuthView } from './views/AuthView';
+import { CentSshView } from './views/CentSshView';
 import { DocsView } from './views/DocsView';
 import { GatewayView } from './views/GatewayView';
 import { OverviewView } from './views/OverviewView';
@@ -293,6 +294,13 @@ export function App() {
             <GatewayView
               lang={lang}
               initialOs={gatewayInitialOs}
+              onDownloadR2={handleDownloadR2}
+              onCopy={handleCopy}
+            />
+          )}
+          {view === 'centssh' && (
+            <CentSshView
+              lang={lang}
               onDownloadR2={handleDownloadR2}
               onCopy={handleCopy}
             />

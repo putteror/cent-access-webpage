@@ -13,6 +13,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, onChangeView }) => {
     { key: 'overview', label: tr(lang, 'ภาพรวม', 'Overview') },
     { key: 'about', label: tr(lang, 'เกี่ยวกับเรา', 'About') },
     { key: 'gateway', label: 'Gateway' },
+    { key: 'centssh', label: 'CentSSH' },
     { key: 'appliance', label: 'Appliance' },
     { key: 'docs', label: 'Docs & API' },
     { key: 'support', label: tr(lang, 'ช่วยเหลือ', 'Support') },

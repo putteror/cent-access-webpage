@@ -11,6 +11,7 @@ import {
   Moon,
   Server,
   Sun,
+  Terminal,
   UserCheck,
   X,
 } from 'lucide-react';
@@ -199,7 +200,24 @@ export const Header: React.FC<HeaderProps> = ({
                         </div>
                       </a>
 
-                      {/* 2. Appliance (Disabled / Coming Soon) */}
+                      {/* 2. CentSSH Page */}
+                      <a
+                        href={VIEW_PATHS.centssh}
+                        onClick={(e) => handleNavClick(e, 'centssh')}
+                        className="w-full p-2.5 rounded-xl hover:bg-[var(--bg-elevated)] flex items-center gap-3 text-left transition-colors"
+                      >
+                        <Terminal className="w-4 h-4 text-sky-500 shrink-0 ml-1" />
+                        <div>
+                          <div className="text-xs font-semibold text-[var(--text-main)]">
+                            CentSSH
+                          </div>
+                          <div className="text-[10px] text-[var(--text-subtle)]">
+                            Modern SSH Client &bull; Windows, Linux, macOS
+                          </div>
+                        </div>
+                      </a>
+
+                      {/* 3. Appliance (Disabled / Coming Soon) */}
                       <div
                         aria-disabled="true"
                         className="w-full p-2.5 rounded-xl flex items-center justify-between gap-2 text-left opacity-45 cursor-not-allowed select-none"
@@ -365,7 +383,16 @@ export const Header: React.FC<HeaderProps> = ({
                   view === 'gateway' ? 'bg-sky-500/10 text-sky-500 font-semibold' : 'text-[var(--text-main)]'
                 }`}
               >
-                {tr(lang, 'ดาวน์โหลด Gateway (Win / Linux / Mac)', 'Download Gateway (Win / Linux / Mac)')}
+                {tr(lang, 'ดาวน์โหลด Gateway (Win / Linux)', 'Download Gateway (Win / Linux)')}
+              </a>
+              <a
+                href={VIEW_PATHS.centssh}
+                onClick={(e) => handleNavClick(e, 'centssh')}
+                className={`block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium ${
+                  view === 'centssh' ? 'bg-sky-500/10 text-sky-500 font-semibold' : 'text-[var(--text-main)]'
+                }`}
+              >
+                {tr(lang, 'ดาวน์โหลด CentSSH (SSH Client)', 'Download CentSSH (SSH Client)')}
               </a>
               <div
                 aria-disabled="true"
